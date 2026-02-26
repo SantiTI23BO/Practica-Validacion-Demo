@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Validación de la información</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>REGISTRO <span>//</span> DEMO</h1>
+
+    <form id="formRegistro" novalidate>
+
+      <label for="nombre">Nombre completo *</label>
+      <div class="input-wrap">
+        <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="80"
+          placeholder="Ej. Ana Pérez" />
+      </div>
+      <small class="error" data-error-for="nombre"></small>
+
+      <label for="email">Correo electrónico *</label>
+      <div class="input-wrap">
+        <input id="email" name="email" type="email" required
+          placeholder="usuario@dominio.com" />
+      </div>
+      <small class="error" data-error-for="email"></small>
+
+      <label for="telefono">Teléfono (10 dígitos) *</label>
+      <div class="input-wrap">
+        <input id="telefono" name="telefono" type="tel" required
+          inputmode="numeric" pattern="^\d{10}$"
+          placeholder="4421234567" />
+      </div>
+      <small class="error" data-error-for="telefono"></small>
+
+      <label for="password">Contraseña * <span style="color:#4a3a3a;font-size:.7rem;">(8+, mayús, minús, número, símbolo)</span></label>
+      <div class="input-wrap">
+        <input id="password" name="password" type="password" required
+          data-has-toggle
+          pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$"
+          placeholder="••••••••" />
+        <button type="button" class="toggle-pw" aria-label="Mostrar contraseña" data-target="password">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <small class="error" data-error-for="password"></small>
+
+      <label for="password2">Confirmar contraseña *</label>
+      <div class="input-wrap">
+        <input id="password2" name="password2" type="password" required
+          data-has-toggle
+          placeholder="••••••••" />
+        <button type="button" class="toggle-pw" aria-label="Mostrar contraseña" data-target="password2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <small class="error" data-error-for="password2"></small>
+
+      <label class="checkbox">
+        <input id="terminos" name="terminos" type="checkbox" required />
+        <span>Acepto términos y condiciones *</span>
+      </label>
+      <small class="error" data-error-for="terminos"></small>
+
+      <div class="honeypot" aria-hidden="true">
+        <label>Deja este campo vacío
+          <input id="website" name="website" type="text" autocomplete="off" tabindex="-1" />
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <section class="captcha">
+        <p><strong>Verificación:</strong> Resuelve para continuar</p>
+        <div class="row">
+          <span id="captchaPregunta" class="pill"></span>
+          <div class="input-wrap">
+            <input id="captcha" name="captcha" type="text" required inputmode="numeric"
+              placeholder="?" />
+          </div>
+        </div>
+        <small class="error" data-error-for="captcha"></small>
+      </section>
+
+      <button id="btnEnviar" type="submit">Crear cuenta</button>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
