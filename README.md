@@ -33,3 +33,5 @@ validacion-demo/
 - Captcha incorrecto
 - Email o teléfono duplicado (BackEnd)
 - Honeypot y captcha manipulado desde DevTools
+
+## Ejemplo
